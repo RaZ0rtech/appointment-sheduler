@@ -60,7 +60,7 @@ class Scheduler:
         day= self.days[appt.day]
         day.slots[appt.slot-1] = None
         del self.appointments[appt_id]
-        return true
+        return True
             
 
 
