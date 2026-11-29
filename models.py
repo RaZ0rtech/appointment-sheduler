@@ -61,8 +61,24 @@ class Scheduler:
         day.slots[appt.slot-1] = None
         del self.appointments[appt_id]
         return True
-            
 
+    def move(self, appt_id, new_day< new_slot):
+        if appt_id not in self.appointments:
+            return False
+        if new_day not in self.days:
+            return False
+        if new_slot< 1 or new_slot> 8:
+            return False
+        target= self.days[new_day]
+        if not target.is_free(new_slot):
+            return False                    
+        appt =self.appointments[appt_id]
+        old_day =self.days[appt.day]
+        old_day.slots[appt.slot -1] =None    
+        target.slots[new_slot -1] =appt_id   
+        appt.day =new_day                     
+        appt.slot =new_slot
+        return True
 
            
 
