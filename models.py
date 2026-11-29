@@ -51,7 +51,16 @@ class Scheduler:
         appt=Appointment(id, client, day_name, slot)
         self.appointments[id]= appt
         day.slots[slot-1]= id
-        return True            
+        return True     
+
+    def cancel(self,appt_id):
+        if appt_id not in self.appointments:
+            return False
+        appt = self.appointments[appt_id]
+        day= self.days[appt.day]
+        day.slots[appt.slot-1] = None
+        del self.appointments[appt_id]
+        return true
             
 
 
