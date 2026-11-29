@@ -1,3 +1,4 @@
+import json
 class Client:
     def __init__(self,name):
         self.name= name.strip()
@@ -62,7 +63,7 @@ class Scheduler:
         del self.appointments[appt_id]
         return True
 
-    def move(self, appt_id, new_day< new_slot):
+    def move(self, appt_id, new_day, new_slot):
         if appt_id not in self.appointments:
             return False
         if new_day not in self.days:
@@ -79,7 +80,25 @@ class Scheduler:
         appt.day =new_day                     
         appt.slot =new_slot
         return True
+    
+    def save(self,filename):
+        data =[]
+        for appt in self.appointments.values():
+            data.append(appt.to_dict())
+        with open(filename, "w") as f:
+            json.dump(data, f)
+        return True
 
+    def load(self, filename):
+        try:
+            with open(filename, "r") as f:
+                data =json.load(f)
+        except FileNotFoundError:
+            return False
+        self.__init__()
+        for item in data:
+            self.book(item["id"], item["client"], item["day"], item["slot"])
+        return True
            
 
 
