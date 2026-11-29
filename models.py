@@ -79,6 +79,25 @@ class Scheduler:
         appt.day =new_day                     
         appt.slot =new_slot
         return True
+    
+    def free_slots(self):
+        free=[]
+        for i in range(8):
+            if self.slots[i] is None:
+                free.append(i+1)
+        return free
+    
+    def longest_free_run(self):
+        best=0
+        current=0
+        for slot in self.slot:
+            if slot is None:
+                current=current +1
+                if current> best:
+                    best= current
+            else:
+                current= 0 
+        return best                            
 
            
 
