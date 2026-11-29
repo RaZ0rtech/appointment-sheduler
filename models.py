@@ -1,0 +1,62 @@
+class Client:
+    def __init__(self,name):
+        self.name= name.strip()
+    
+    def is_valid(self):
+        return len(self.name) >0     
+
+
+class Appointment:
+    def __init__(self, id, client, day, slot):
+        self.id= id.strip()
+        self.client = client
+        self.day = day.strip()
+        self.slot = slot
+
+    def to_dict(self):
+      return  {"id": self.id, "client": self.client.name, "day": self.day, "slot":self.slot}
+
+class Day:
+    def __init__(self,name):
+       self.name= name.strip()
+       self.slots = [None]*8
+
+    def is_free(self,slot):
+        return self.slots[slots-1] is None
+
+class Scheduler:
+    def __init__(self):
+        self.days={
+            "Monday": Day("Monday"),
+            "Tuesday": Day("Tuesday"),
+            "Wednesday": Day("Wednesday"),
+            "Thursday": Day("Thursday"),
+            "Friday": Day("Friday")
+        }
+        self.appointments= {}
+
+    def book(self, id, name, day_name, slot):
+        if id in self.appointments:
+            return False
+        if day_name not in self.days:
+            return False
+        if slot<1 or slot>8:
+            return False
+        day=self.days[day_name]
+        if not day.is_free(slot):
+            return False
+        client=Client(name)
+        if not client.is_valid():
+            return False
+        appt=Appointment(id, client, day_name, slot)
+        self.appointments[id]= appt
+        day.slots[slot-1]= id
+        return True            
+            
+
+
+           
+
+
+
+                    
