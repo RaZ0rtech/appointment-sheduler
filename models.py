@@ -23,7 +23,26 @@ class Day:
        self.slots = [None]*8
 
     def is_free(self,slot):
-        return self.slots[slots-1] is None
+        return self.slots[slot-1] is None
+
+    def free_slots(self):
+        free = []
+        for i in range(8):
+            if self.slots[i] is None:
+                free.append(i + 1)
+        return free
+
+    def longest_free_run(self):
+        best = 0
+        current = 0
+        for slot in self.slots:
+            if slot is None:
+                current = current + 1
+                if current > best:
+                    best = current
+            else:
+                current = 0
+        return best
 
 class Scheduler:
     def __init__(self):
